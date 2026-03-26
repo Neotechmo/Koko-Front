@@ -1,4 +1,4 @@
-import type { MenuItem } from '../App';
+import type { MenuItem } from '../types/menu';
 import { MenuCard } from './MenuCard';
 import { type Language, translations } from '../utils/translations';
 

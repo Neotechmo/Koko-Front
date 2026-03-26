@@ -1,4 +1,4 @@
-import type { MenuItem } from '../App';
+import type { MenuItem } from '../types/menu';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Leaf, Wheat } from 'lucide-react';
 import { type Language, translations } from '../utils/translations';
@@ -16,7 +16,11 @@ const dietaryIcons = {
 
 export function MenuCard({ item, language }: MenuCardProps) {
   const t = translations[language];
-  const translatedItem = t.menuItems[item.id] || { name: item.name, description: item.description };
+  const priceFormatter = new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : language === 'en' ? 'en-US' : 'es-MX', {
+    style: 'currency',
+    currency: item.currency,
+    maximumFractionDigits: 2
+  });
 
   return (
     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
@@ -24,7 +28,7 @@ export function MenuCard({ item, language }: MenuCardProps) {
       <div className="relative h-48 overflow-hidden">
         <ImageWithFallback
           src={item.image}
-          alt={translatedItem.name}
+          alt={item.name}
           className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
         />
         <div className="absolute top-3 right-3 bg-white px-3 py-1 rounded-full shadow-md">
@@ -34,8 +38,8 @@ export function MenuCard({ item, language }: MenuCardProps) {
 
       {/* Content */}
       <div className="p-5 flex-1 flex flex-col">
-        <h3 className="text-xl text-gray-900 mb-2">{translatedItem.name}</h3>
-        <p className="text-gray-600 text-sm mb-4 flex-1">{translatedItem.description}</p>
+        <h3 className="text-xl text-gray-900 mb-2">{item.name}</h3>
+        <p className="text-gray-600 text-sm mb-4 flex-1">{item.description}</p>
 
         {/* Dietary Icons */}
         {item.dietary.length > 0 && (
@@ -61,7 +65,7 @@ export function MenuCard({ item, language }: MenuCardProps) {
 
         {/* Price */}
         <div className="pt-4 border-t border-gray-100">
-          <span className="text-2xl text-amber-600">${item.price.toFixed(2)}</span>
+          <span className="text-2xl text-amber-600">{priceFormatter.format(item.price)}</span>
         </div>
       </div>
     </div>

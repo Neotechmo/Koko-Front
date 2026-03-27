@@ -32,7 +32,7 @@ export function MenuCard({ item, language }: MenuCardProps) {
           className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
         />
         <div className="absolute top-3 right-3 bg-white px-3 py-1 rounded-full shadow-md">
-          <span className="text-amber-600 text-sm">{t.categoryLabels[item.category]}</span>
+          <span className="text-amber-600 text-sm">{item.category.label}</span>
         </div>
       </div>
 

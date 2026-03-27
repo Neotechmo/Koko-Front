@@ -4,14 +4,14 @@ import { MenuGrid } from './components/MenuGrid';
 import { LanguageSelector } from './components/LanguageSelector';
 import { type Language, translations } from './utils/translations';
 import { fetchMenuItems } from './services/menu';
-import type { DietaryOption, MenuItem } from './types/menu';
+import type { MenuCategory, MenuItem, MenuSubcategory } from './types/menu';
 
 export default function App() {
   const [items, setItems] = useState<MenuItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('todas');
-  const [selectedDietary, setSelectedDietary] = useState<string>('todas');
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>('todas');
   const [language, setLanguage] = useState<Language>('es');
 
   const t = translations[language];
@@ -24,8 +24,7 @@ export default function App() {
       setError(null);
 
       try {
-        const dietaryFilter = selectedDietary === 'todas' ? undefined : (selectedDietary as DietaryOption);
-        const nextItems = await fetchMenuItems(language, dietaryFilter, controller.signal);
+        const nextItems = await fetchMenuItems(language, controller.signal);
         setItems(nextItems);
       } catch (loadError) {
         if (controller.signal.aborted) {
@@ -45,11 +44,42 @@ export default function App() {
     void loadMenu();
 
     return () => controller.abort();
-  }, [language, selectedDietary]);
+  }, [language]);
+
+  const categoryOptions = Array.from(
+    new Map(items.map((item) => [item.category.key, item.category])).values(),
+  ) as MenuCategory[];
+
+  const itemsInSelectedCategory = items.filter(item => {
+    return selectedCategory === 'todas' || item.category.key === selectedCategory;
+  });
+
+  const subcategoryOptions = Array.from(
+    new Map(
+      itemsInSelectedCategory
+        .map((item) => item.subcategory)
+        .filter((value): value is MenuSubcategory => value !== null)
+        .map((subcategory) => [subcategory.key, subcategory]),
+    ).values(),
+  ).sort((left, right) => left.label.localeCompare(right.label));
+
+  useEffect(() => {
+    if (selectedSubcategory === 'todas') {
+      return;
+    }
+
+    const hasSelectedSubcategory = subcategoryOptions.some((subcategory) => subcategory.key === selectedSubcategory);
+
+    if (!hasSelectedSubcategory) {
+      setSelectedSubcategory('todas');
+    }
+  }, [selectedCategory, selectedSubcategory, subcategoryOptions]);
 
   const filteredItems = items.filter(item => {
-    const categoryMatch = selectedCategory === 'todas' || item.category === selectedCategory;
-    return categoryMatch;
+    const categoryMatch = selectedCategory === 'todas' || item.category.key === selectedCategory;
+    const subcategoryMatch =
+      selectedSubcategory === 'todas' || item.subcategory?.key === selectedSubcategory;
+    return categoryMatch && subcategoryMatch;
   });
 
   const showEmpty = !isLoading && !error && filteredItems.length === 0;
@@ -73,9 +103,11 @@ export default function App() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <MenuFilters
           selectedCategory={selectedCategory}
-          selectedDietary={selectedDietary}
+          categoryOptions={categoryOptions}
+          selectedSubcategory={selectedSubcategory}
+          subcategoryOptions={subcategoryOptions}
           onCategoryChange={setSelectedCategory}
-          onDietaryChange={setSelectedDietary}
+          onSubcategoryChange={setSelectedSubcategory}
           language={language}
         />
 

@@ -1,32 +1,42 @@
 import { UtensilsCrossed, Coffee, Cookie, Wine, Filter } from 'lucide-react';
+import type { MenuCategory, MenuSubcategory } from '../types/menu';
 import { type Language, translations } from '../utils/translations';
 
 interface MenuFiltersProps {
   selectedCategory: string;
-  selectedDietary: string;
+  categoryOptions: MenuCategory[];
+  selectedSubcategory: string;
+  subcategoryOptions: MenuSubcategory[];
   onCategoryChange: (category: string) => void;
-  onDietaryChange: (dietary: string) => void;
+  onSubcategoryChange: (subcategory: string) => void;
   language: Language;
 }
 
 const categoryIcons = {
   todas: UtensilsCrossed,
-  entradas: Coffee,
-  principales: UtensilsCrossed,
-  postres: Cookie,
-  bebidas: Wine
+  crepas: Cookie,
+  desayunos: Coffee,
+  sandwiches: UtensilsCrossed,
+  waffles: Cookie,
+  ensaladas: UtensilsCrossed,
+  sopitas: UtensilsCrossed,
+  burritos: UtensilsCrossed,
+  takokos: UtensilsCrossed,
+  monchis: Cookie,
+  bebidas: Wine,
+  kokokids: UtensilsCrossed,
 };
 
 export function MenuFilters({
   selectedCategory,
-  selectedDietary,
+  categoryOptions,
+  selectedSubcategory,
+  subcategoryOptions,
   onCategoryChange,
-  onDietaryChange,
+  onSubcategoryChange,
   language
 }: MenuFiltersProps) {
   const t = translations[language];
-  const categories = Object.keys(t.categories) as Array<keyof typeof t.categories>;
-  const dietaryOptions = Object.keys(t.dietary) as Array<keyof typeof t.dietary>;
 
   return (
     <div className="space-y-6">
@@ -36,51 +46,75 @@ export function MenuFilters({
           <UtensilsCrossed className="w-5 h-5" />
           {t.filters.categoriesTitle}
         </h2>
-        <div className="flex flex-wrap gap-3">
-          {categories.map(category => {
-            const Icon = categoryIcons[category];
-            const isSelected = selectedCategory === category;
+        <div className="-mx-4 overflow-x-auto px-4 pb-2">
+          <div className="flex min-w-max gap-3 md:min-w-0 md:flex-wrap">
+          <button
+            onClick={() => onCategoryChange('todas')}
+            className={`px-5 py-3 rounded-lg transition-all duration-200 flex items-center gap-2 ${
+              selectedCategory === 'todas'
+                ? 'bg-amber-600 text-white shadow-lg scale-105'
+                : 'bg-white text-gray-700 hover:bg-gray-50 shadow'
+            }`}
+          >
+            <UtensilsCrossed className="w-4 h-4" />
+            <span>{t.categories.todas}</span>
+          </button>
+          {categoryOptions.map(category => {
+            const Icon = categoryIcons[category.key as keyof typeof categoryIcons] ?? UtensilsCrossed;
             return (
               <button
-                key={category}
-                onClick={() => onCategoryChange(category)}
+                key={category.key}
+                onClick={() => onCategoryChange(category.key)}
                 className={`px-5 py-3 rounded-lg transition-all duration-200 flex items-center gap-2 ${
-                  isSelected
+                  selectedCategory === category.key
                     ? 'bg-amber-600 text-white shadow-lg scale-105'
                     : 'bg-white text-gray-700 hover:bg-gray-50 shadow'
                 }`}
               >
                 <Icon className="w-4 h-4" />
-                <span>{t.categories[category]}</span>
+                <span>{category.label}</span>
               </button>
             );
           })}
+          </div>
         </div>
       </div>
 
-      {/* Dietary Filter */}
+      {/* Subcategory Filter */}
       <div>
         <h2 className="text-lg text-gray-900 mb-4 flex items-center gap-2">
           <Filter className="w-5 h-5" />
-          {t.filters.dietaryTitle}
+          {t.filters.subcategoryTitle}
         </h2>
-        <div className="flex flex-wrap gap-3">
-          {dietaryOptions.map(option => {
-            const isSelected = selectedDietary === option;
-            return (
-              <button
-                key={option}
-                onClick={() => onDietaryChange(option)}
-                className={`px-5 py-3 rounded-lg transition-all duration-200 ${
-                  isSelected
-                    ? 'bg-green-600 text-white shadow-lg scale-105'
-                    : 'bg-white text-gray-700 hover:bg-gray-50 shadow'
-                }`}
-              >
-                {t.dietary[option]}
-              </button>
-            );
-          })}
+        <div className="-mx-4 overflow-x-auto px-4 pb-2">
+          <div className="flex min-w-max gap-3 md:min-w-0 md:flex-wrap">
+            <button
+              onClick={() => onSubcategoryChange('todas')}
+              className={`px-5 py-3 rounded-lg transition-all duration-200 ${
+                selectedSubcategory === 'todas'
+                  ? 'bg-green-600 text-white shadow-lg scale-105'
+                  : 'bg-white text-gray-700 hover:bg-gray-50 shadow'
+              }`}
+            >
+              {t.filters.subcategoryAll}
+            </button>
+            {subcategoryOptions.map(option => {
+              const isSelected = selectedSubcategory === option.key;
+              return (
+                <button
+                  key={option.key}
+                  onClick={() => onSubcategoryChange(option.key)}
+                  className={`px-5 py-3 rounded-lg transition-all duration-200 ${
+                    isSelected
+                      ? 'bg-green-600 text-white shadow-lg scale-105'
+                      : 'bg-white text-gray-700 hover:bg-gray-50 shadow'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

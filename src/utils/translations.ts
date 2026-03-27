@@ -6,7 +6,8 @@ export interface Translations {
   };
   filters: {
     categoriesTitle: string;
-    dietaryTitle: string;
+    subcategoryTitle: string;
+    subcategoryAll: string;
   };
   categories: {
     todas: string;
@@ -14,6 +15,7 @@ export interface Translations {
     principales: string;
     postres: string;
     bebidas: string;
+    kokokids: string;
   };
   dietary: {
     todas: string;
@@ -26,6 +28,7 @@ export interface Translations {
     principales: string;
     postres: string;
     bebidas: string;
+    kokokids: string;
   };
   dietaryLabels: {
     vegetariano: string;
@@ -48,14 +51,16 @@ export const translations: Record<Language, Translations> = {
     },
     filters: {
       categoriesTitle: 'Categorías',
-      dietaryTitle: 'Restricciones Dietéticas'
+      subcategoryTitle: 'Subcategorías',
+      subcategoryAll: 'Todas'
     },
     categories: {
       todas: 'Todas',
       entradas: 'Entradas',
       principales: 'Platos Principales',
-      postres: 'Postres',
-      bebidas: 'Bebidas'
+      postres: 'Monchis',
+      bebidas: 'Bebidas',
+      kokokids: 'Kokokids'
     },
     dietary: {
       todas: 'Todas las opciones',
@@ -66,8 +71,9 @@ export const translations: Record<Language, Translations> = {
     categoryLabels: {
       entradas: 'Entrada',
       principales: 'Plato Principal',
-      postres: 'Postre',
-      bebidas: 'Bebida'
+      postres: 'Monchis',
+      bebidas: 'Bebida',
+      kokokids: 'Kokokids'
     },
     dietaryLabels: {
       vegetariano: 'Vegetariano',
@@ -132,14 +138,16 @@ export const translations: Record<Language, Translations> = {
     },
     filters: {
       categoriesTitle: 'Categories',
-      dietaryTitle: 'Dietary Restrictions'
+      subcategoryTitle: 'Subcategories',
+      subcategoryAll: 'All'
     },
     categories: {
       todas: 'All',
       entradas: 'Appetizers',
       principales: 'Main Courses',
-      postres: 'Desserts',
-      bebidas: 'Beverages'
+      postres: 'Munchies',
+      bebidas: 'Beverages',
+      kokokids: 'Kokokids'
     },
     dietary: {
       todas: 'All options',
@@ -150,8 +158,9 @@ export const translations: Record<Language, Translations> = {
     categoryLabels: {
       entradas: 'Appetizer',
       principales: 'Main Course',
-      postres: 'Dessert',
-      bebidas: 'Beverage'
+      postres: 'Munchies',
+      bebidas: 'Beverage',
+      kokokids: 'Kokokids'
     },
     dietaryLabels: {
       vegetariano: 'Vegetarian',
@@ -216,14 +225,16 @@ export const translations: Record<Language, Translations> = {
     },
     filters: {
       categoriesTitle: 'Catégories',
-      dietaryTitle: 'Restrictions Alimentaires'
+      subcategoryTitle: 'Sous-catégories',
+      subcategoryAll: 'Toutes'
     },
     categories: {
       todas: 'Toutes',
       entradas: 'Entrées',
       principales: 'Plats Principaux',
-      postres: 'Desserts',
-      bebidas: 'Boissons'
+      postres: 'Monchis',
+      bebidas: 'Boissons',
+      kokokids: 'Kokokids'
     },
     dietary: {
       todas: 'Toutes les options',
@@ -234,8 +245,9 @@ export const translations: Record<Language, Translations> = {
     categoryLabels: {
       entradas: 'Entrée',
       principales: 'Plat Principal',
-      postres: 'Dessert',
-      bebidas: 'Boisson'
+      postres: 'Monchis',
+      bebidas: 'Boisson',
+      kokokids: 'Kokokids'
     },
     dietaryLabels: {
       vegetariano: 'Végétarien',

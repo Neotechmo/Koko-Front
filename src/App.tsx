@@ -6,6 +6,12 @@ import { type Language, translations } from './utils/translations';
 import { fetchMenuItems } from './services/menu';
 import type { MenuCategory, MenuItem, MenuSubcategory } from './types/menu';
 
+const loadingText: Record<Language, string> = {
+  es: 'Cargando menú...',
+  en: 'Loading menu...',
+  fr: 'Chargement du menu...',
+};
+
 export default function App() {
   const [items, setItems] = useState<MenuItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -85,43 +91,66 @@ export default function App() {
   const showEmpty = !isLoading && !error && filteredItems.length === 0;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl text-gray-900">Kokomonch</h1>
-              <p className="text-gray-600 mt-1">{t.header.subtitle}</p>
+    <div className="min-h-screen" style={{ background: '#f9f5ff' }}>
+
+      {/* Sticky header + filters as one unit */}
+      <header className="sticky top-0 z-40" style={{ background: 'linear-gradient(135deg, #a673d4 0%, #c49ee8 50%, #E3BFFF 100%)', boxShadow: '0 4px 24px rgba(166,115,212,0.30)' }}>
+
+        {/* Brand bar */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3">
+          <div className="flex justify-between items-center gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-xl sm:text-2xl select-none" style={{ background: 'rgba(255,248,191,0.25)' }}>
+                🥞
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-bold leading-tight tracking-wide" style={{ color: '#FFF8BF' }}>
+                  Kokomonch
+                </h1>
+                <p className="text-[11px] sm:text-xs leading-tight truncate" style={{ color: 'rgba(255,248,191,0.75)' }}>
+                  {t.header.subtitle}
+                </p>
+              </div>
             </div>
             <LanguageSelector currentLanguage={language} onLanguageChange={setLanguage} />
           </div>
         </div>
+
+        {/* Filters bar */}
+        <div className="border-t" style={{ borderColor: 'rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.06)' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+            <MenuFilters
+              selectedCategory={selectedCategory}
+              categoryOptions={categoryOptions}
+              selectedSubcategory={selectedSubcategory}
+              subcategoryOptions={subcategoryOptions}
+              onCategoryChange={setSelectedCategory}
+              onSubcategoryChange={setSelectedSubcategory}
+              language={language}
+            />
+          </div>
+        </div>
+
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <MenuFilters
-          selectedCategory={selectedCategory}
-          categoryOptions={categoryOptions}
-          selectedSubcategory={selectedSubcategory}
-          subcategoryOptions={subcategoryOptions}
-          onCategoryChange={setSelectedCategory}
-          onSubcategoryChange={setSelectedSubcategory}
-          language={language}
-        />
-
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {error && (
-          <div className="mt-8 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-700">
-            <p>{error}</p>
-            <p className="mt-1 text-sm text-red-600">
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-red-700 mb-6">
+            <p className="font-semibold">{error}</p>
+            <p className="mt-1 text-sm text-red-500">
               Verifica que el backend esté arriba y que Vite pueda acceder a la API local.
             </p>
           </div>
         )}
 
         {isLoading ? (
-          <div className="py-16 text-center text-gray-500">Cargando menú...</div>
+          <div className="py-24 text-center">
+            <div className="inline-flex flex-col items-center gap-4">
+              <div className="w-12 h-12 rounded-full border-4 animate-spin" style={{ borderColor: '#E3BFFF', borderTopColor: '#a673d4' }} />
+              <p className="font-medium text-sm" style={{ color: '#9b5fc0' }}>{loadingText[language]}</p>
+            </div>
+          </div>
         ) : (
           <MenuGrid items={showEmpty ? [] : filteredItems} language={language} />
         )}

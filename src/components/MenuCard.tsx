@@ -8,66 +8,110 @@ interface MenuCardProps {
   language: Language;
 }
 
-const dietaryIcons = {
-  vegetariano: { icon: Leaf, color: 'text-green-600' },
-  vegano: { icon: Leaf, color: 'text-green-700' },
-  'sin-gluten': { icon: Wheat, color: 'text-amber-600' }
+const dietaryConfig = {
+  vegetariano: {
+    icon: Leaf,
+    bg: 'bg-green-100',
+    text: 'text-green-700',
+    border: 'border-green-200',
+  },
+  vegano: {
+    icon: Leaf,
+    bg: 'bg-emerald-100',
+    text: 'text-emerald-700',
+    border: 'border-emerald-200',
+  },
+  'sin-gluten': {
+    icon: Wheat,
+    bg: 'bg-amber-100',
+    text: 'text-amber-700',
+    border: 'border-amber-200',
+  },
 };
 
 export function MenuCard({ item, language }: MenuCardProps) {
   const t = translations[language];
-  const priceFormatter = new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : language === 'en' ? 'en-US' : 'es-MX', {
-    style: 'currency',
-    currency: item.currency,
-    maximumFractionDigits: 2
-  });
+  const priceFormatter = new Intl.NumberFormat(
+    language === 'fr' ? 'fr-FR' : language === 'en' ? 'en-US' : 'es-MX',
+    {
+      style: 'currency',
+      currency: item.currency,
+      maximumFractionDigits: 2,
+    },
+  );
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
+    <div className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+
       {/* Image */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-48 sm:h-52 overflow-hidden bg-amber-50 flex-shrink-0">
         <ImageWithFallback
           src={item.image}
           alt={item.name}
-          className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute top-3 right-3 bg-white px-3 py-1 rounded-full shadow-md">
-          <span className="text-amber-600 text-sm">{item.category.label}</span>
+
+        {/* Gradient overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }}
+        />
+
+        {/* Category badge — top left */}
+        <div className="absolute top-3 left-3">
+          <span
+            className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm tracking-wide uppercase"
+            style={{ background: 'rgba(255,255,255,0.88)', color: '#7c3aed', backdropFilter: 'blur(4px)' }}
+          >
+            {item.category.label}
+          </span>
+        </div>
+
+        {/* Price badge — bottom right on image */}
+        <div className="absolute bottom-3 right-3">
+          <span
+            className="inline-block text-sm font-bold px-3 py-1 rounded-full shadow-lg"
+            style={{ background: '#FFF8BF', color: '#6b21a8' }}
+          >
+            {priceFormatter.format(item.price)}
+          </span>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-5 flex-1 flex flex-col">
-        <h3 className="text-xl text-gray-900 mb-2">{item.name}</h3>
-        <p className="text-gray-600 text-sm mb-4 flex-1">{item.description}</p>
+      <div className="p-4 flex-1 flex flex-col gap-2">
+        <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug line-clamp-2">
+          {item.name}
+        </h3>
 
-        {/* Dietary Icons */}
+        {item.description && (
+          <p className="text-gray-500 text-sm leading-relaxed flex-1 line-clamp-2">
+            {item.description}
+          </p>
+        )}
+
+        {/* Dietary badges */}
         {item.dietary.length > 0 && (
-          <div className="flex gap-2 mb-4">
+          <div className="flex flex-wrap gap-1.5 pt-1">
             {item.dietary.map(diet => {
-              const dietInfo = dietaryIcons[diet as keyof typeof dietaryIcons];
-              if (!dietInfo) return null;
-              const Icon = dietInfo.icon;
+              const config = dietaryConfig[diet as keyof typeof dietaryConfig];
+              if (!config) return null;
+              const Icon = config.icon;
               const label = t.dietaryLabels[diet as keyof typeof t.dietaryLabels];
               return (
-                <div
+                <span
                   key={diet}
-                  className="flex items-center gap-1 bg-gray-50 px-2 py-1 rounded-md"
-                  title={label}
+                  className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full border ${config.bg} ${config.text} ${config.border}`}
                 >
-                  <Icon className={`w-4 h-4 ${dietInfo.color}`} />
-                  <span className={`text-xs ${dietInfo.color}`}>{label}</span>
-                </div>
+                  <Icon className="w-3 h-3" />
+                  {label}
+                </span>
               );
             })}
           </div>
         )}
-
-        {/* Price */}
-        <div className="pt-4 border-t border-gray-100">
-          <span className="text-2xl text-amber-600">{priceFormatter.format(item.price)}</span>
-        </div>
       </div>
+
     </div>
   );
 }

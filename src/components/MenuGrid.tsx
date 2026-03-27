@@ -12,14 +12,17 @@ export function MenuGrid({ items, language }: MenuGridProps) {
 
   if (items.length === 0) {
     return (
-      <div className="text-center py-16">
-        <p className="text-gray-500 text-lg">{t.noResults}</p>
+      <div className="py-20 text-center">
+        <div className="inline-flex flex-col items-center gap-3">
+          <span className="text-5xl select-none">🍽️</span>
+          <p className="font-medium" style={{ color: '#a673d4' }}>{t.noResults}</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 mt-4">
       {items.map(item => (
         <MenuCard key={item.id} item={item} language={language} />
       ))}

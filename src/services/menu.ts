@@ -143,6 +143,7 @@ function normalizeMenuItem(item: BackendCatalogItem, language: Language): MenuIt
 
   return {
     id: item.slug,
+    menuItemId: item._id,
     name: translation?.name ?? item.rawTextSignals?.esName ?? item.slug,
     description: translation?.description ?? item.rawTextSignals?.esDescription ?? '',
     price: item.basePrice,

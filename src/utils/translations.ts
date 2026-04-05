@@ -4,6 +4,76 @@ export interface Translations {
   header: {
     subtitle: string;
   };
+  cart: {
+    title: string;
+    openCart: string;
+    addToCart: string;
+    itemCount: (count: number) => string;
+    empty: string;
+    emptyHint: string;
+    subtotal: string;
+    total: string;
+    goToCheckout: string;
+  };
+  checkout: {
+    title: string;
+    backToMenu: string;
+    customerTitle: string;
+    fulfillmentTitle: string;
+    summaryTitle: string;
+    pickup: string;
+    pickupHint: string;
+    delivery: string;
+    deliveryHint: string;
+    payButton: string;
+    redirecting: string;
+    deliveryFee: string;
+    completeCustomer: string;
+    completeAddress: string;
+    emptyCartGuard: string;
+    submitError: string;
+    missingCheckoutUrl: string;
+    errorHint: string;
+    fields: {
+      name: string;
+      email: string;
+      phone: string;
+      line1: string;
+      line2: string;
+      city: string;
+      state: string;
+      postalCode: string;
+      reference: string;
+    };
+    placeholders: {
+      name: string;
+      email: string;
+      phone: string;
+      line1: string;
+      line2: string;
+      city: string;
+      state: string;
+      postalCode: string;
+      reference: string;
+    };
+  };
+  checkoutResult: {
+    title: string;
+    loading: string;
+    paidTitle: string;
+    paidDescription: string;
+    pendingTitle: string;
+    pendingDescription: string;
+    failedTitle: string;
+    failedDescription: string;
+    errorTitle: string;
+    missingOrder: string;
+    statusError: string;
+    orderNumber: string;
+    paymentStatus: string;
+    backHome: string;
+    refresh: string;
+  };
   filters: {
     categoriesTitle: string;
     subcategoryTitle: string;
@@ -48,6 +118,76 @@ export const translations: Record<Language, Translations> = {
   es: {
     header: {
       subtitle: 'Bistro café & play'
+    },
+    cart: {
+      title: 'Tu carrito',
+      openCart: 'Carrito',
+      addToCart: 'Agregar',
+      itemCount: (count) => `${count} producto${count === 1 ? '' : 's'}`,
+      empty: 'Tu carrito está vacío',
+      emptyHint: 'Agrega algo del menú para empezar tu pedido.',
+      subtotal: 'Subtotal',
+      total: 'Total',
+      goToCheckout: 'Continuar al pago'
+    },
+    checkout: {
+      title: 'Checkout y pago',
+      backToMenu: 'Volver al menú',
+      customerTitle: 'Tus datos',
+      fulfillmentTitle: 'Cómo quieres recibir tu pedido',
+      summaryTitle: 'Resumen del pedido',
+      pickup: 'Recoger en sucursal',
+      pickupHint: 'Sin costo de envío.',
+      delivery: 'Envío a domicilio',
+      deliveryHint: 'Agrega tu dirección para cotizar.',
+      payButton: 'Continuar con Mercado Pago',
+      redirecting: 'Redirigiendo a Mercado Pago...',
+      deliveryFee: 'Envío',
+      completeCustomer: 'Completa nombre, correo y teléfono para continuar.',
+      completeAddress: 'Completa la dirección de entrega para continuar.',
+      emptyCartGuard: 'No hay productos en tu carrito todavía.',
+      submitError: 'No se pudo iniciar el pago.',
+      missingCheckoutUrl: 'Mercado Pago no devolvió una URL válida para continuar el pago.',
+      errorHint: 'Verifica que el backend esté arriba y que Vite pueda acceder a la API local.',
+      fields: {
+        name: 'Nombre',
+        email: 'Correo',
+        phone: 'Teléfono',
+        line1: 'Calle y número',
+        line2: 'Interior / departamento',
+        city: 'Ciudad',
+        state: 'Estado',
+        postalCode: 'Código postal',
+        reference: 'Referencias'
+      },
+      placeholders: {
+        name: 'Alex Taco',
+        email: 'alex@example.com',
+        phone: '9999999999',
+        line1: 'Calle 1 #123',
+        line2: 'Depto 2',
+        city: 'Mérida',
+        state: 'Yucatán',
+        postalCode: '97000',
+        reference: 'Frente al parque'
+      }
+    },
+    checkoutResult: {
+      title: 'Estado de tu pedido',
+      loading: 'Consultando el estado de tu pago...',
+      paidTitle: 'Pago confirmado',
+      paidDescription: 'Tu orden ya quedó registrada y marcada como pagada.',
+      pendingTitle: 'Pago pendiente',
+      pendingDescription: 'Tu pago todavía se está confirmando. Esta pantalla se actualiza sola.',
+      failedTitle: 'Pago no confirmado',
+      failedDescription: 'La orden existe, pero el pago no quedó confirmado todavía.',
+      errorTitle: 'No pudimos consultar tu pedido',
+      missingOrder: 'No encontramos un identificador de orden para consultar el pago.',
+      statusError: 'No se pudo consultar el estado del pago.',
+      orderNumber: 'Orden',
+      paymentStatus: 'Estado del pago',
+      backHome: 'Volver al menú',
+      refresh: 'Actualizar estado'
     },
     filters: {
       categoriesTitle: 'Categorías',
@@ -136,6 +276,76 @@ export const translations: Record<Language, Translations> = {
     header: {
       subtitle: 'Bistro café & play'
     },
+    cart: {
+      title: 'Your cart',
+      openCart: 'Cart',
+      addToCart: 'Add',
+      itemCount: (count) => `${count} item${count === 1 ? '' : 's'}`,
+      empty: 'Your cart is empty',
+      emptyHint: 'Add something from the menu to start your order.',
+      subtotal: 'Subtotal',
+      total: 'Total',
+      goToCheckout: 'Continue to checkout'
+    },
+    checkout: {
+      title: 'Checkout and payment',
+      backToMenu: 'Back to menu',
+      customerTitle: 'Your details',
+      fulfillmentTitle: 'How do you want to receive your order?',
+      summaryTitle: 'Order summary',
+      pickup: 'Pick up in store',
+      pickupHint: 'No delivery fee.',
+      delivery: 'Delivery',
+      deliveryHint: 'Add your address to get a quote.',
+      payButton: 'Continue with Mercado Pago',
+      redirecting: 'Redirecting to Mercado Pago...',
+      deliveryFee: 'Delivery',
+      completeCustomer: 'Please complete name, email and phone before continuing.',
+      completeAddress: 'Please complete the delivery address before continuing.',
+      emptyCartGuard: 'There are no products in your cart yet.',
+      submitError: 'Could not start the payment flow.',
+      missingCheckoutUrl: 'Mercado Pago did not return a valid checkout URL.',
+      errorHint: 'Check that the backend is running and Vite can reach the local API.',
+      fields: {
+        name: 'Name',
+        email: 'Email',
+        phone: 'Phone',
+        line1: 'Street and number',
+        line2: 'Apartment / suite',
+        city: 'City',
+        state: 'State',
+        postalCode: 'Postal code',
+        reference: 'Reference'
+      },
+      placeholders: {
+        name: 'Alex Taco',
+        email: 'alex@example.com',
+        phone: '9999999999',
+        line1: 'Street 1 #123',
+        line2: 'Apt 2',
+        city: 'Merida',
+        state: 'Yucatan',
+        postalCode: '97000',
+        reference: 'In front of the park'
+      }
+    },
+    checkoutResult: {
+      title: 'Your order status',
+      loading: 'Checking your payment status...',
+      paidTitle: 'Payment confirmed',
+      paidDescription: 'Your order is now registered and marked as paid.',
+      pendingTitle: 'Payment pending',
+      pendingDescription: 'Your payment is still being confirmed. This screen refreshes automatically.',
+      failedTitle: 'Payment not confirmed',
+      failedDescription: 'The order exists, but the payment has not been confirmed yet.',
+      errorTitle: 'We could not check your order',
+      missingOrder: 'We could not find an order identifier to check the payment.',
+      statusError: 'Could not check the payment status.',
+      orderNumber: 'Order',
+      paymentStatus: 'Payment status',
+      backHome: 'Back to menu',
+      refresh: 'Refresh status'
+    },
     filters: {
       categoriesTitle: 'Categories',
       subcategoryTitle: 'Subcategories',
@@ -222,6 +432,76 @@ export const translations: Record<Language, Translations> = {
   fr: {
     header: {
       subtitle: 'Bistro café & play'
+    },
+    cart: {
+      title: 'Votre panier',
+      openCart: 'Panier',
+      addToCart: 'Ajouter',
+      itemCount: (count) => `${count} article${count === 1 ? '' : 's'}`,
+      empty: 'Votre panier est vide',
+      emptyHint: 'Ajoutez quelque chose du menu pour commencer votre commande.',
+      subtotal: 'Sous-total',
+      total: 'Total',
+      goToCheckout: 'Passer au paiement'
+    },
+    checkout: {
+      title: 'Validation et paiement',
+      backToMenu: 'Retour au menu',
+      customerTitle: 'Vos informations',
+      fulfillmentTitle: 'Comment souhaitez-vous recevoir votre commande ?',
+      summaryTitle: 'Résumé de la commande',
+      pickup: 'Retrait sur place',
+      pickupHint: 'Sans frais de livraison.',
+      delivery: 'Livraison',
+      deliveryHint: 'Ajoutez votre adresse pour obtenir le montant.',
+      payButton: 'Continuer avec Mercado Pago',
+      redirecting: 'Redirection vers Mercado Pago...',
+      deliveryFee: 'Livraison',
+      completeCustomer: 'Complétez nom, e-mail et téléphone avant de continuer.',
+      completeAddress: 'Complétez l’adresse de livraison avant de continuer.',
+      emptyCartGuard: 'Il n’y a pas encore de produits dans votre panier.',
+      submitError: 'Impossible de démarrer le paiement.',
+      missingCheckoutUrl: 'Mercado Pago n’a pas renvoyé d’URL valide pour poursuivre le paiement.',
+      errorHint: 'Vérifiez que le backend fonctionne et que Vite peut joindre l’API locale.',
+      fields: {
+        name: 'Nom',
+        email: 'E-mail',
+        phone: 'Téléphone',
+        line1: 'Rue et numéro',
+        line2: 'Appartement / complément',
+        city: 'Ville',
+        state: 'État',
+        postalCode: 'Code postal',
+        reference: 'Référence'
+      },
+      placeholders: {
+        name: 'Alex Taco',
+        email: 'alex@example.com',
+        phone: '9999999999',
+        line1: 'Rue 1 #123',
+        line2: 'Appt 2',
+        city: 'Mérida',
+        state: 'Yucatán',
+        postalCode: '97000',
+        reference: 'En face du parc'
+      }
+    },
+    checkoutResult: {
+      title: 'Statut de votre commande',
+      loading: 'Vérification du statut du paiement...',
+      paidTitle: 'Paiement confirmé',
+      paidDescription: 'Votre commande est enregistrée et marquée comme payée.',
+      pendingTitle: 'Paiement en attente',
+      pendingDescription: 'Votre paiement est encore en cours de confirmation. Cet écran se met à jour automatiquement.',
+      failedTitle: 'Paiement non confirmé',
+      failedDescription: 'La commande existe, mais le paiement n’est pas encore confirmé.',
+      errorTitle: 'Impossible de vérifier votre commande',
+      missingOrder: 'Aucun identifiant de commande trouvé pour vérifier le paiement.',
+      statusError: 'Impossible de vérifier le statut du paiement.',
+      orderNumber: 'Commande',
+      paymentStatus: 'Statut du paiement',
+      backHome: 'Retour au menu',
+      refresh: 'Actualiser'
     },
     filters: {
       categoriesTitle: 'Catégories',

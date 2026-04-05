@@ -1,7 +1,9 @@
 import type { MenuItem } from '../types/menu';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import { Leaf, Wheat } from 'lucide-react';
+import { Leaf, ShoppingBag, Wheat } from 'lucide-react';
 import { type Language, translations } from '../utils/translations';
+import { Button } from './ui/button';
+import { useCart } from '../context/CartContext';
 
 interface MenuCardProps {
   item: MenuItem;
@@ -31,6 +33,7 @@ const dietaryConfig = {
 
 export function MenuCard({ item, language }: MenuCardProps) {
   const t = translations[language];
+  const { addMenuItem, isMutating } = useCart();
   const priceFormatter = new Intl.NumberFormat(
     language === 'fr' ? 'fr-FR' : language === 'en' ? 'en-US' : 'es-MX',
     {
@@ -110,6 +113,16 @@ export function MenuCard({ item, language }: MenuCardProps) {
             })}
           </div>
         )}
+
+        <Button
+          type="button"
+          onClick={() => void addMenuItem(item)}
+          disabled={isMutating}
+          className="mt-2 w-full rounded-xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white"
+        >
+          <ShoppingBag className="size-4" />
+          {t.cart.addToCart}
+        </Button>
       </div>
 
     </div>

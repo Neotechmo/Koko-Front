@@ -1,0 +1,58 @@
+name: Deploy Frontend
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      FRONT_DEPLOY_PATH: ${{ vars.FRONT_DEPLOY_PATH || '/var/www/neotechmo.top' }}
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://api.neotechmo.top' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Load deploy SSH key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DO_SSH_PRIVATE_KEY }}
+
+      - name: Trust droplet host key
+        env:
+          DO_SSH_HOST: ${{ secrets.DO_SSH_HOST }}
+          DO_SSH_PORT: ${{ secrets.DO_SSH_PORT || '22' }}
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "${DO_SSH_PORT}" -H "${DO_SSH_HOST}" >> ~/.ssh/known_hosts
+
+      - name: Upload frontend build
+        env:
+          DO_SSH_HOST: ${{ secrets.DO_SSH_HOST }}
+          DO_SSH_PORT: ${{ secrets.DO_SSH_PORT || '22' }}
+          DO_SSH_USER: ${{ secrets.DO_SSH_USER }}
+        run: |
+          rsync -avz --delete \
+            -e "ssh -p ${DO_SSH_PORT}" \
+            dist/ "${DO_SSH_USER}@${DO_SSH_HOST}:${FRONT_DEPLOY_PATH}/"

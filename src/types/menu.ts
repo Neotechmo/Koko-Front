@@ -12,6 +12,7 @@ export interface MenuSubcategory {
 
 export interface MenuItem {
   id: string;
+  menuItemId: string;
   name: string;
   description: string;
   price: number;

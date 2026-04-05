@@ -105,49 +105,49 @@ export function CheckoutResultPage({ language, onLanguageChange }: CheckoutResul
           };
 
   return (
-    <div className="min-h-screen" style={{ background: '#f9f5ff' }}>
+    <div className="min-h-screen" style={{ background: 'var(--app-page-bg)' }}>
       <AppHeader language={language} onLanguageChange={onLanguageChange} subtitle={t.checkoutResult.title} />
 
       <main className="max-w-3xl mx-auto px-4 py-10">
-        <div className="rounded-3xl bg-white shadow-sm border border-purple-100 p-6 sm:p-8">
+        <div className="rounded-3xl shadow-sm p-6 sm:p-8" style={{ background: 'var(--app-surface)', border: '1px solid var(--app-surface-border)' }}>
           {isLoading ? (
             <div className="py-16 text-center">
-              <RefreshCw className="size-8 mx-auto animate-spin text-[#7c3aed]" />
-              <p className="mt-4 font-medium text-gray-700">{t.checkoutResult.loading}</p>
+              <RefreshCw className="size-8 mx-auto animate-spin" style={{ color: 'var(--app-brand)' }} />
+              <p className="mt-4 font-medium" style={{ color: 'var(--app-body)' }}>{t.checkoutResult.loading}</p>
             </div>
           ) : error ? (
             <div className="space-y-4 text-center">
               <XCircle className="size-14 mx-auto text-red-500" />
-              <h2 className="text-2xl font-bold text-gray-900">{t.checkoutResult.errorTitle}</h2>
-              <p className="text-gray-500">{error}</p>
+              <h2 className="text-2xl font-bold" style={{ color: 'var(--app-title)' }}>{t.checkoutResult.errorTitle}</h2>
+              <p style={{ color: 'var(--app-body-muted)' }}>{error}</p>
             </div>
           ) : (
             <div className="space-y-6 text-center">
               <div className="flex justify-center">{visual.icon}</div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">{visual.title}</h2>
-                <p className="mt-2 text-gray-500">{visual.description}</p>
+                <h2 className="text-2xl font-bold" style={{ color: 'var(--app-title)' }}>{visual.title}</h2>
+                <p className="mt-2" style={{ color: 'var(--app-body-muted)' }}>{visual.description}</p>
               </div>
 
               <div className="rounded-2xl bg-purple-50 px-5 py-4 text-left space-y-2">
                 <div className="flex justify-between gap-3 text-sm">
-                  <span className="text-gray-500">{t.checkoutResult.orderNumber}</span>
-                  <span className="font-semibold text-gray-900">{orderStatus?.orderNumber ?? orderStatus?.orderId}</span>
+                  <span style={{ color: 'var(--app-body-muted)' }}>{t.checkoutResult.orderNumber}</span>
+                  <span className="font-semibold" style={{ color: 'var(--app-title)' }}>{orderStatus?.orderNumber ?? orderStatus?.orderId}</span>
                 </div>
                 <div className="flex justify-between gap-3 text-sm">
-                  <span className="text-gray-500">{t.checkoutResult.paymentStatus}</span>
-                  <span className="font-semibold text-gray-900">{orderStatus?.paymentStatus ?? orderStatus?.status}</span>
+                  <span style={{ color: 'var(--app-body-muted)' }}>{t.checkoutResult.paymentStatus}</span>
+                  <span className="font-semibold" style={{ color: 'var(--app-title)' }}>{orderStatus?.paymentStatus ?? orderStatus?.status}</span>
                 </div>
                 <div className="flex justify-between gap-3 text-base">
-                  <span className="text-gray-700">{t.cart.total}</span>
-                  <span className="font-bold text-gray-900">{formatter.format(orderStatus?.pricing.total ?? 0)}</span>
+                  <span style={{ color: 'var(--app-body)' }}>{t.cart.total}</span>
+                  <span className="font-bold" style={{ color: 'var(--app-title)' }}>{formatter.format(orderStatus?.pricing.total ?? 0)}</span>
                 </div>
               </div>
             </div>
           )}
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Button asChild className="flex-1 rounded-xl bg-[#7c3aed] hover:bg-[#6d28d9]">
+            <Button asChild className="flex-1 rounded-xl text-white" style={{ background: 'var(--app-brand)' }}>
               <Link to="/">{t.checkoutResult.backHome}</Link>
             </Button>
             <Button

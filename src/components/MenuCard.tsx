@@ -44,7 +44,10 @@ export function MenuCard({ item, language }: MenuCardProps) {
   );
 
   return (
-    <div className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+    <div
+      className="group rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+      style={{ background: 'var(--app-surface)', boxShadow: 'var(--app-card-shadow)' }}
+    >
 
       {/* Image */}
       <div className="relative h-48 sm:h-52 overflow-hidden bg-amber-50 flex-shrink-0">
@@ -64,7 +67,7 @@ export function MenuCard({ item, language }: MenuCardProps) {
         <div className="absolute top-3 left-3">
           <span
             className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm tracking-wide uppercase"
-            style={{ background: 'rgba(255,255,255,0.88)', color: '#7c3aed', backdropFilter: 'blur(4px)' }}
+            style={{ background: 'var(--app-image-badge-bg)', color: 'var(--app-image-badge-text)', backdropFilter: 'blur(4px)' }}
           >
             {item.category.label}
           </span>
@@ -74,7 +77,7 @@ export function MenuCard({ item, language }: MenuCardProps) {
         <div className="absolute bottom-3 right-3">
           <span
             className="inline-block text-sm font-bold px-3 py-1 rounded-full shadow-lg"
-            style={{ background: '#FFF8BF', color: '#6b21a8' }}
+            style={{ background: 'var(--app-chip-active-bg)', color: 'var(--app-chip-active-text)' }}
           >
             {priceFormatter.format(item.price)}
           </span>
@@ -83,12 +86,12 @@ export function MenuCard({ item, language }: MenuCardProps) {
 
       {/* Content */}
       <div className="p-4 flex-1 flex flex-col gap-2">
-        <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug line-clamp-2">
+        <h3 className="text-base sm:text-lg font-bold leading-snug line-clamp-2" style={{ color: 'var(--app-title)' }}>
           {item.name}
         </h3>
 
         {item.description && (
-          <p className="text-gray-500 text-sm leading-relaxed flex-1 line-clamp-2">
+          <p className="text-sm leading-relaxed flex-1 line-clamp-2" style={{ color: 'var(--app-body-muted)' }}>
             {item.description}
           </p>
         )}
@@ -118,7 +121,8 @@ export function MenuCard({ item, language }: MenuCardProps) {
           type="button"
           onClick={() => void addMenuItem(item)}
           disabled={isMutating}
-          className="mt-2 w-full rounded-xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white"
+          className="mt-2 w-full rounded-xl disabled:opacity-70"
+          style={{ background: 'var(--app-cta-bg)', color: 'var(--app-cta-text)' }}
         >
           <ShoppingBag className="size-4" />
           {t.cart.addToCart}

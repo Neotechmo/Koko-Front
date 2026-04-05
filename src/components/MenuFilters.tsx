@@ -48,8 +48,8 @@ export function MenuFilters({
             className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 active:scale-95"
             style={
               selectedCategory === 'todas'
-                ? { background: '#FFF8BF', color: '#6b21a8', boxShadow: '0 2px 8px rgba(0,0,0,0.15)', transform: 'scale(1.05)' }
-                : { background: 'rgba(255,255,255,0.22)', color: '#fff' }
+                ? { background: 'var(--app-chip-active-bg)', color: 'var(--app-chip-active-text)', boxShadow: 'var(--app-chip-shadow)', transform: 'scale(1.05)' }
+                : { background: 'var(--app-header-chip-bg)', color: 'var(--app-header-text)' }
             }
           >
             <span className="text-base leading-none">{categoryEmojis.todas}</span>
@@ -63,8 +63,8 @@ export function MenuFilters({
               className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 active:scale-95"
               style={
                 selectedCategory === category.key
-                  ? { background: '#FFF8BF', color: '#6b21a8', boxShadow: '0 2px 8px rgba(0,0,0,0.15)', transform: 'scale(1.05)' }
-                  : { background: 'rgba(255,255,255,0.22)', color: '#fff' }
+                  ? { background: 'var(--app-chip-active-bg)', color: 'var(--app-chip-active-text)', boxShadow: 'var(--app-chip-shadow)', transform: 'scale(1.05)' }
+                  : { background: 'var(--app-header-chip-bg)', color: 'var(--app-header-text)' }
               }
             >
               <span className="text-base leading-none">
@@ -85,8 +85,8 @@ export function MenuFilters({
               className="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 active:scale-95"
               style={
                 selectedSubcategory === 'todas'
-                  ? { background: '#FFF8BF', color: '#6b21a8' }
-                  : { background: 'rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.85)' }
+                  ? { background: 'var(--app-chip-active-bg)', color: 'var(--app-chip-active-text)' }
+                  : { background: 'var(--app-header-chip-bg)', color: 'var(--app-header-text-muted)' }
               }
             >
               {t.filters.subcategoryAll}
@@ -99,8 +99,8 @@ export function MenuFilters({
                 className="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 active:scale-95"
                 style={
                   selectedSubcategory === option.key
-                    ? { background: '#FFF8BF', color: '#6b21a8' }
-                    : { background: 'rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.85)' }
+                    ? { background: 'var(--app-chip-active-bg)', color: 'var(--app-chip-active-text)' }
+                    : { background: 'var(--app-header-chip-bg)', color: 'var(--app-header-text-muted)' }
                 }
               >
                 {option.label}

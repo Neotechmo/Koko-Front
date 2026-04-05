@@ -32,10 +32,10 @@ export function CartSheet({ language, open, onOpenChange }: CartSheetProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full sm:max-w-md p-0">
-        <SheetHeader className="border-b px-5 py-4">
+      <SheetContent side="right" className="w-full sm:max-w-md p-0" style={{ background: 'var(--app-surface)' }}>
+        <SheetHeader className="border-b px-5 py-4" style={{ borderColor: 'var(--app-surface-border)' }}>
           <SheetTitle className="flex items-center gap-2 text-lg">
-            <ShoppingBag className="size-5 text-[#7c3aed]" />
+            <ShoppingBag className="size-5" style={{ color: 'var(--app-brand)' }} />
             {t.cart.title}
           </SheetTitle>
           <SheetDescription>
@@ -47,20 +47,28 @@ export function CartSheet({ language, open, onOpenChange }: CartSheetProps) {
           {!cart || cart.items.length === 0 ? (
             <div className="py-14 text-center space-y-3">
               <div className="text-5xl">🛍️</div>
-              <p className="font-semibold text-gray-800">{t.cart.empty}</p>
-              <p className="text-sm text-gray-500">{t.cart.emptyHint}</p>
+              <p className="font-semibold" style={{ color: 'var(--app-title)' }}>{t.cart.empty}</p>
+              <p className="text-sm" style={{ color: 'var(--app-body-muted)' }}>{t.cart.emptyHint}</p>
             </div>
           ) : (
             <div className="space-y-4">
               {cart.items.map(item => (
-                <div key={item.id} className="rounded-2xl border border-purple-100 bg-white p-4 shadow-sm">
+                <div
+                  key={item.id}
+                  className="rounded-2xl p-4 shadow-sm"
+                  style={{
+                    background: 'var(--app-surface)',
+                    border: '1px solid var(--app-surface-border)',
+                    boxShadow: 'var(--app-card-shadow)',
+                  }}
+                >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-semibold text-gray-900 leading-snug">{item.name}</p>
+                      <p className="font-semibold leading-snug" style={{ color: 'var(--app-title)' }}>{item.name}</p>
                       {item.notes ? (
-                        <p className="mt-1 text-xs text-gray-500">{item.notes}</p>
+                        <p className="mt-1 text-xs" style={{ color: 'var(--app-body-muted)' }}>{item.notes}</p>
                       ) : null}
-                      <p className="mt-2 text-sm font-medium text-[#7c3aed]">
+                      <p className="mt-2 text-sm font-medium" style={{ color: 'var(--app-brand)' }}>
                         {formatter.format(item.totalPrice)}
                       </p>
                     </div>
@@ -78,7 +86,13 @@ export function CartSheet({ language, open, onOpenChange }: CartSheetProps) {
                   </div>
 
                   <div className="mt-4 flex items-center justify-between">
-                    <div className="inline-flex items-center rounded-full border border-purple-100 bg-purple-50 p-1">
+                    <div
+                      className="inline-flex items-center rounded-full p-1"
+                      style={{
+                        border: '1px solid var(--app-brand-soft-border)',
+                        background: 'var(--app-brand-soft)',
+                      }}
+                    >
                       <Button
                         type="button"
                         variant="ghost"
@@ -89,7 +103,7 @@ export function CartSheet({ language, open, onOpenChange }: CartSheetProps) {
                       >
                         <Minus className="size-4" />
                       </Button>
-                      <span className="w-10 text-center text-sm font-semibold text-gray-800">
+                      <span className="w-10 text-center text-sm font-semibold" style={{ color: 'var(--app-title)' }}>
                         {item.quantity}
                       </span>
                       <Button
@@ -104,7 +118,7 @@ export function CartSheet({ language, open, onOpenChange }: CartSheetProps) {
                       </Button>
                     </div>
 
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs" style={{ color: 'var(--app-body-muted)' }}>
                       {formatter.format(item.unitPrice)} c/u
                     </span>
                   </div>
@@ -114,14 +128,20 @@ export function CartSheet({ language, open, onOpenChange }: CartSheetProps) {
           )}
         </div>
 
-        <SheetFooter className="border-t bg-white px-5 py-4">
+        <SheetFooter className="border-t px-5 py-4" style={{ borderColor: 'var(--app-surface-border)', background: 'var(--app-surface)' }}>
           <div className="w-full space-y-3">
-            <div className="rounded-2xl bg-purple-50 px-4 py-3">
-              <div className="flex items-center justify-between text-sm text-gray-600">
+            <div
+              className="rounded-2xl px-4 py-3"
+              style={{
+                background: 'var(--app-brand-soft)',
+                border: '1px solid var(--app-brand-soft-border)',
+              }}
+            >
+              <div className="flex items-center justify-between text-sm" style={{ color: 'var(--app-body)' }}>
                 <span>{t.cart.subtotal}</span>
                 <span>{formatter.format(cart?.pricing.subtotal ?? 0)}</span>
               </div>
-              <div className="mt-2 flex items-center justify-between text-base font-bold text-gray-900">
+              <div className="mt-2 flex items-center justify-between text-base font-bold" style={{ color: 'var(--app-title)' }}>
                 <span>{t.cart.total}</span>
                 <span>{formatter.format(cart?.pricing.total ?? 0)}</span>
               </div>
@@ -134,7 +154,8 @@ export function CartSheet({ language, open, onOpenChange }: CartSheetProps) {
                 onOpenChange(false);
                 navigate('/checkout');
               }}
-              className="w-full h-11 rounded-xl bg-[#7c3aed] hover:bg-[#6d28d9] text-white"
+              className="w-full h-11 rounded-xl disabled:opacity-70"
+              style={{ background: 'var(--app-cta-bg)', color: 'var(--app-cta-text)' }}
             >
               {t.cart.goToCheckout}
             </Button>

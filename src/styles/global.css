@@ -48,6 +48,31 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --app-page-bg: #f9f5ff;
+  --app-surface: #ffffff;
+  --app-surface-muted: #faf5ff;
+  --app-surface-border: rgba(168, 85, 247, 0.16);
+  --app-card-shadow: 0 12px 32px rgba(124, 58, 237, 0.08);
+  --app-header-gradient: linear-gradient(135deg, #a673d4 0%, #b483dd 45%, #c49ee8 100%);
+  --app-header-chip-bg: rgba(255, 255, 255, 0.2);
+  --app-header-chip-border: rgba(255, 248, 191, 0.35);
+  --app-header-text: #fff8bf;
+  --app-header-text-muted: rgba(255, 248, 191, 0.78);
+  --app-chip-active-bg: #fff8bf;
+  --app-chip-active-text: #6b21a8;
+  --app-chip-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --app-brand: #7c3aed;
+  --app-brand-strong: #6d28d9;
+  --app-brand-soft: #efe2ff;
+  --app-brand-soft-border: rgba(168, 85, 247, 0.18);
+  --app-cta-bg: #7c3aed;
+  --app-cta-bg-hover: #6d28d9;
+  --app-cta-text: #ffffff;
+  --app-title: #111827;
+  --app-body: #4b5563;
+  --app-body-muted: #6b7280;
+  --app-image-badge-bg: rgba(255, 255, 255, 0.9);
+  --app-image-badge-text: #7c3aed;
 }
 
 .dark {
@@ -85,6 +110,31 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
+  --app-page-bg: #120f1d;
+  --app-surface: #1a1528;
+  --app-surface-muted: #221a34;
+  --app-surface-border: rgba(196, 158, 232, 0.18);
+  --app-card-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  --app-header-gradient: linear-gradient(135deg, #271b3d 0%, #4c2d73 45%, #6d43a5 100%);
+  --app-header-chip-bg: rgba(255, 255, 255, 0.08);
+  --app-header-chip-border: rgba(227, 191, 255, 0.18);
+  --app-header-text: #fff3b0;
+  --app-header-text-muted: rgba(255, 243, 176, 0.72);
+  --app-chip-active-bg: #f7d96a;
+  --app-chip-active-text: #2d1250;
+  --app-chip-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  --app-brand: #d7b4ff;
+  --app-brand-strong: #f7d96a;
+  --app-brand-soft: #2a203e;
+  --app-brand-soft-border: rgba(215, 180, 255, 0.16);
+  --app-cta-bg: #8b5cf6;
+  --app-cta-bg-hover: #7c3aed;
+  --app-cta-text: #fdfbff;
+  --app-title: #f8f5ff;
+  --app-body: #d7d0e5;
+  --app-body-muted: #b6abc9;
+  --app-image-badge-bg: rgba(23, 18, 34, 0.8);
+  --app-image-badge-text: #f4de72;
 }
 
 @theme inline {

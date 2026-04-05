@@ -15,7 +15,7 @@ export function MenuGrid({ items, language }: MenuGridProps) {
       <div className="py-20 text-center">
         <div className="inline-flex flex-col items-center gap-3">
           <span className="text-5xl select-none">🍽️</span>
-          <p className="font-medium" style={{ color: '#a673d4' }}>{t.noResults}</p>
+          <p className="font-medium" style={{ color: 'var(--app-brand)' }}>{t.noResults}</p>
         </div>
       </div>
     );

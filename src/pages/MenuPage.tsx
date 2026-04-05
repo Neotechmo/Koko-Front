@@ -100,33 +100,45 @@ export function MenuPage({ language, onLanguageChange }: MenuPageProps) {
   const cartCount = cart?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0;
 
   return (
-    <div className="min-h-screen" style={{ background: '#f9f5ff' }}>
-      <AppHeader
-        language={language}
-        onLanguageChange={onLanguageChange}
-        cartCount={cartCount}
-        onCartClick={() => {
-          if (cartError) {
-            clearError();
-          }
-          setIsCartOpen(true);
-        }}
-      />
-
+    <div className="min-h-screen" style={{ background: 'var(--app-page-bg)' }}>
       <div
-        className="sticky top-[88px] sm:top-[96px] z-30 border-t"
-        style={{ borderColor: 'rgba(255,255,255,0.2)', background: 'rgba(166,115,212,0.92)', backdropFilter: 'blur(8px)' }}
+        className="sticky top-0 z-40 shadow-[0_4px_24px_rgba(166,115,212,0.30)]"
+        style={{
+          background: 'var(--app-header-gradient)',
+        }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
-          <MenuFilters
-            selectedCategory={selectedCategory}
-            categoryOptions={categoryOptions}
-            selectedSubcategory={selectedSubcategory}
-            subcategoryOptions={subcategoryOptions}
-            onCategoryChange={setSelectedCategory}
-            onSubcategoryChange={setSelectedSubcategory}
-            language={language}
-          />
+        <AppHeader
+          language={language}
+          onLanguageChange={onLanguageChange}
+          cartCount={cartCount}
+          seamless
+          onCartClick={() => {
+            if (cartError) {
+              clearError();
+            }
+            setIsCartOpen(true);
+          }}
+        />
+
+        <div
+          className="border-t"
+          style={{
+            borderColor: 'rgba(255,255,255,0.2)',
+            background: 'transparent',
+            backdropFilter: 'blur(8px)',
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+            <MenuFilters
+              selectedCategory={selectedCategory}
+              categoryOptions={categoryOptions}
+              selectedSubcategory={selectedSubcategory}
+              subcategoryOptions={subcategoryOptions}
+              onCategoryChange={setSelectedCategory}
+              onSubcategoryChange={setSelectedSubcategory}
+              language={language}
+            />
+          </div>
         </div>
       </div>
 
@@ -144,7 +156,7 @@ export function MenuPage({ language, onLanguageChange }: MenuPageProps) {
           <div className="py-24 text-center">
             <div className="inline-flex flex-col items-center gap-4">
               <div className="w-12 h-12 rounded-full border-4 animate-spin" style={{ borderColor: '#E3BFFF', borderTopColor: '#a673d4' }} />
-              <p className="font-medium text-sm" style={{ color: '#9b5fc0' }}>{loadingText[language]}</p>
+              <p className="font-medium text-sm" style={{ color: 'var(--app-brand)' }}>{loadingText[language]}</p>
             </div>
           </div>
         ) : (

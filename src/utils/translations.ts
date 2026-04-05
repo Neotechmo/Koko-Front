@@ -4,6 +4,14 @@ export interface Translations {
   header: {
     subtitle: string;
   };
+  theme: {
+    system: string;
+    light: string;
+    dark: string;
+    useSystem: string;
+    lightMode: string;
+    darkMode: string;
+  };
   cart: {
     title: string;
     openCart: string;
@@ -118,6 +126,14 @@ export const translations: Record<Language, Translations> = {
   es: {
     header: {
       subtitle: 'Bistro café & play'
+    },
+    theme: {
+      system: 'Sistema',
+      light: 'Claro',
+      dark: 'Oscuro',
+      useSystem: 'Usar colores del sistema',
+      lightMode: 'Modo claro',
+      darkMode: 'Modo oscuro'
     },
     cart: {
       title: 'Tu carrito',
@@ -276,6 +292,14 @@ export const translations: Record<Language, Translations> = {
     header: {
       subtitle: 'Bistro café & play'
     },
+    theme: {
+      system: 'System',
+      light: 'Light',
+      dark: 'Dark',
+      useSystem: 'Use system colors',
+      lightMode: 'Light mode',
+      darkMode: 'Dark mode'
+    },
     cart: {
       title: 'Your cart',
       openCart: 'Cart',
@@ -432,6 +456,14 @@ export const translations: Record<Language, Translations> = {
   fr: {
     header: {
       subtitle: 'Bistro café & play'
+    },
+    theme: {
+      system: 'Système',
+      light: 'Clair',
+      dark: 'Sombre',
+      useSystem: 'Utiliser les couleurs du système',
+      lightMode: 'Mode clair',
+      darkMode: 'Mode sombre'
     },
     cart: {
       title: 'Votre panier',
